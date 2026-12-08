@@ -3556,6 +3556,7 @@ window.WRAPPED_DATA = {
      5 — Interactive: guess the busiest weekday (waits for a choice, 8 s cap).
      ===================================================================== */
   var DW = D.dias_semana;
+  function guessCard() { return cards.filter(function (c) { return c.key === 'guess'; })[0]; }
   var byCount = DW.lista.slice().sort(function (a, b) { return b.merges - a.merges; });
   var second = byCount[1];
     cards.push({
@@ -3613,18 +3614,18 @@ window.WRAPPED_DATA = {
       function reveal(choice, instant) {
         if (st.revealed) return;
         st.revealed = true; st.choice = choice || null;
-        cards[4].build(el, st);
+        guessCard().build(el, st);
         W.fitCopy(el); lockAll(el);
         ctx.add(function () {
           revealTl = gsap.timeline();
           revealAnim(revealTl);
           if (instant || W.reduced) W.jump(function () { revealTl.progress(1); });
         });
-        ctx.startProgress(cards[4].dur);
+        ctx.startProgress(guessCard().dur);
       }
       if (st.revealed) {
         revealTl = tl; revealAnim(tl);
-        ctx.startProgress(cards[4].dur);
+        ctx.startProgress(guessCard().dur);
         return { finish: function () { tl.progress(1); } };
       }
       var btns = $$('.choice', el);
