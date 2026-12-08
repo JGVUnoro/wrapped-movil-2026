@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-tema="coleccionable">
-<head>
-<meta name="robots" content="noindex, nofollow">
+<head><meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -807,6 +806,29 @@ svg { display: block; }
 @container hero (min-aspect-ratio: 13/10) {
   .stp-bar { height: calc(var(--h) * 44cqh); }
 }
+
+/* 16b habits */
+.hb { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3cqmin; width: 100%; height: 100%; align-content: center; }
+@container card (min-aspect-ratio: 13/10) { .hb { grid-template-columns: repeat(4, 1fr); } }
+.hb-t { position: relative; aspect-ratio: 3/4; max-height: 100%; }
+.hb-in { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2cqmin; padding: 3cqmin;
+  border: 4px solid var(--ink); border-radius: 14px; box-shadow: 7px 8px 0 var(--ink); text-align: center; }
+.hb-t.t0 { transform: rotate(-4deg); } .hb-t.t1 { transform: rotate(3deg) translateY(4%); } .hb-t.t2 { transform: rotate(-2deg); } .hb-t.t3 { transform: rotate(4deg) translateY(4%); }
+.hb-t.t0 .hb-in { background: var(--tomato); } .hb-t.t1 .hb-in { background: var(--butter); } .hb-t.t2 .hb-in { background: var(--sky); } .hb-t.t3 .hb-in { background: var(--white); }
+.hb-t.t0 .num { --face: var(--butter); --side: var(--tomato-d); } .hb-t.t1 .num { --face: var(--tomato); --side: var(--tomato-d); }
+.hb-t.t2 .num { --face: var(--white); --side: var(--sky-d); } .hb-t.t3 .num { --face: var(--sky); --side: var(--sky-d); }
+.hb-n { font-size: 8.5cqmin; line-height: 1; white-space: nowrap; }
+.hb-l { font-weight: 800; font-size: 2.6cqmin; line-height: 1.15; color: var(--ink); }
+/* 16c nothing left */
+.nl { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5cqmin; width: 100%; height: 100%; }
+.nl-n { display: flex; align-items: baseline; white-space: nowrap; }
+.nl-a { font-size: 26cqmin; line-height: .9; --face: var(--butter); --side: var(--tomato-d); }
+.nl-b { font-size: 10cqmin; color: var(--white); -webkit-text-stroke: .04em var(--ink); paint-order: stroke fill; }
+.nl-st { display: grid; grid-template-columns: repeat(3, max-content); gap: 1.8cqmin; }
+@container card (min-aspect-ratio: 13/10) { .nl-st { grid-template-columns: repeat(6, max-content); } }
+.nl-s { display: inline-block; border: 3px solid var(--ink); border-radius: 99px; padding: 1cqmin 2.4cqmin; background: var(--butter); color: var(--ink);
+  font-weight: 800; font-size: 2.8cqmin; box-shadow: 3px 4px 0 var(--ink); }
+.hb-t.t0 .hb-n { font-size: 6cqmin; }
 
 </style>
 <style>
@@ -4148,6 +4170,189 @@ window.WRAPPED_DATA = {
   });
 
   /* =====================================================================
+     15 — PHP: threads between Mobile and Backend tie into one knot.
+     ===================================================================== */
+  var PHP = D.php;
+  cards.push({
+    key: 'php', dur: 6, tone: { coleccionable: 'cream', editorial: 'paper' },
+    build: function (el) {
+      el.innerHTML = frame(
+        '<div class="knot"><svg class="threads" aria-hidden="true"></svg>' +
+        '<div class="node nm"><span class="nd-l">Mobile</span><b class="num" data-lock>' + PHP.tickets + '</b><small>tickets</small></div>' +
+        '<div class="node nb"><span class="nd-l">Backend</span></div>' +
+        '<div class="tie"><span class="tie-h">' + W.svg.heart + '</span><b class="num">' + PHP.enlaces + '</b><small>links</small></div></div>',
+        copy(PHP.tickets + ' mobile tickets, ' + PHP.enlaces + ' links to the backend.', 'We ship better when we ship together.', 'Mobile tickets linked to PHP tickets, since ' + LINEAR_MONTH + '. Thank you, backend team.')
+      );
+    },
+    layout: function (el) {
+      var box = $('.knot', el), w = box.clientWidth, h = box.clientHeight, vert = h > w * 1.05;
+      var r = Math.min(vert ? w * 0.2 : h * 0.24, vert ? h * 0.14 : w * 0.13);
+      var A = vert ? { x: w / 2, y: r + 4 } : { x: r + 4, y: h / 2 }, B = vert ? { x: w / 2, y: h - r - 4 } : { x: w - r - 4, y: h / 2 };
+      var K = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+      var al = vert ? { x: 0, y: 1 } : { x: 1, y: 0 }, pp = vert ? { x: 1, y: 0 } : { x: 0, y: 1 };
+      var dist = vert ? (B.y - A.y) : (B.x - A.x);
+      var n = PHP.enlaces, R = W.rng(274), paths = '';
+      var P = function (p, a, b) { return (p.x + al.x * a + pp.x * b).toFixed(1) + ' ' + (p.y + al.y * a + pp.y * b).toFixed(1); };
+      for (var i = 0; i < n; i++) {
+        var u = (i / (n - 1)) - 0.5, u2 = -u + (R() - 0.5) * 0.25, wob = (R() - 0.5);
+        var spread = Math.max(r * 2.6, Math.min(w, h) * 0.8);
+        paths += '<path pathLength="1" class="th t' + (i % 3) + '" d="M' + P(A, r * 0.6, u * r * 1.5) +
+          ' C' + P(A, dist * 0.22, u * spread) + ' ' + P(K, -dist * 0.16, wob * r * 0.5) + ' ' + P(K, 0, u * r * 0.08) +
+          ' S' + P(B, -dist * 0.22, u2 * spread) + ' ' + P(B, -r * 0.6, u2 * r * 1.5) + '"/>';
+      }
+      var svg = $('.threads', el);
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      svg.innerHTML = paths;
+      var place = function (sel, p, size) { var e = $(sel, el); e.style.left = (p.x - size) + 'px'; e.style.top = (p.y - size) + 'px'; e.style.width = e.style.height = size * 2 + 'px'; };
+      place('.nm', A, r); place('.nb', B, r); place('.tie', K, r * 0.62);
+      box.style.setProperty('--r', r + 'px');
+      lockAll(el);
+    },
+    anim: function (el, tl) {
+      var th = $$('.th', el);
+      tl.from('.nm', { scale: 0, rotation: -20, duration: 0.6, ease: tok.pop }, 0.2)
+        .from('.nb', { scale: 0, rotation: 20, duration: 0.6, ease: tok.pop }, 0.35)
+        .fromTo(th, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: { amount: 1.4 } }, 0.6)
+        .call(function () { W.snd.sfx('pop', { gain: 1 }); }, null, 2.65)
+        .from('.tie', { scale: 0, duration: 0.7, ease: 'elastic.out(1,0.45)' }, 2.6)
+        .from('.tie b, .tie small', { opacity: 0, y: 8, duration: 0.3 }, 2.9);
+      W.count(tl, $('.nm b', el), PHP.tickets, 2.0, 0.6);
+      W.copyIn(tl, el, 0.2);
+      if (!W.reduced) gsap.to('.tie-h', { scale: 1.12, duration: 0.5, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 3.4 });
+    }
+  });
+
+  /* =====================================================================
+     16 — Cycles: 11 bars, an arc from the first to the latest finished one.
+     ===================================================================== */
+  var CY = D.ciclos;
+  cards.push({
+    key: 'cycles', dur: 8, tone: { coleccionable: 'sky', editorial: 'paper' },
+    build: function (el) {
+      var max = Math.max.apply(null, CY.lista.map(function (c) { return c.entregas; }));
+      var first = CY.lista[0], last = CY.lista.filter(function (c) { return c.ciclo === CY.ultimo_terminado; })[0];
+      var bars = CY.lista.map(function (c) {
+        var mark = c === first || c === last;
+        return '<div class="cb' + (c.en_curso ? ' run' : '') + (mark ? ' mark' : '') + (c === first ? ' first' : '') + (c === last ? ' lastf' : '') + '" style="--h:' + (c.entregas / max).toFixed(4) + '">' +
+          '<i class="cb-bar" data-steps="' + Math.max(1, Math.ceil(c.entregas / 5)) + '">' + (mark ? '<b class="cb-n num">' + c.entregas + '</b>' : '') + '</i>' +
+          '<span class="cb-l' + ([1, 5, 10].indexOf(c.ciclo) < 0 && !c.en_curso ? ' quiet' : '') + '">' + c.ciclo + (c.en_curso ? '<small>in progress</small>' : '') + '</span></div>';
+      }).join('');
+      el.innerHTML = frame(
+        '<div class="cyc"><svg class="arc" aria-hidden="true"><defs><marker id="arrowhead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><path class="arc-p" pathLength="1"/></svg>' +
+        '<span class="cyc-key"><i></i>= 5 tickets</span><div class="cplot" style="--P:calc(' + (5 / max).toFixed(4) + ' * (66cqh - max(10cqh, 36px)))">' + bars + '</div><span class="cyc-cap">cycle</span><div class="pct num">' + W.pct(CY.crecimiento_pct) + '</div></div>',
+        copy('From ' + CY.primero + ' to ' + CY.ultimo + ' per cycle.', 'Shipped tickets grew ' + Number(CY.crecimiento_pct).toFixed(1) + '% from our first cycle to our latest finished one.',
+          'Linear deliveries by cycle, cycle ' + first.ciclo + ' (from ' + LINEAR_START + ') to cycle ' + CY.ultimo_terminado + '. Cycle ' + CY.en_curso + ' is still running.')
+      );
+    },
+    layout: function (el) {
+      var box = $('.cyc', el), br = box.getBoundingClientRect();
+      var a = $('.cb.first .cb-n', el).getBoundingClientRect(), b = $('.cb.lastf .cb-n', el).getBoundingClientRect();
+      var top = Math.min.apply(null, $$('.cb-bar', el).map(function (x) { return x.getBoundingClientRect().top; }));
+      var x1 = a.left + a.width / 2 - br.left, y1 = a.top - br.top - 6, x2 = b.left + b.width / 2 - br.left, y2 = b.top - br.top - 8;
+      var pctH = $('.pct', el).getBoundingClientRect().height;
+      var apex = Math.max(pctH * 1.2, top - br.top - pctH * 1.6);
+      var cy = 2 * apex - (y1 + y2) / 2;                       // control so the curve's midpoint sits at apex
+      var svg = $('.arc', el);
+      svg.setAttribute('viewBox', '0 0 ' + br.width + ' ' + br.height);
+      $('.arc-p', el).setAttribute('d', 'M' + x1 + ' ' + y1 + ' Q' + ((x1 + x2) / 2) + ' ' + cy + ' ' + x2 + ' ' + y2);
+      $('.arc-p', el).setAttribute('marker-end', 'url(#arrowhead)');
+    },
+    anim: function (el, tl) {
+      var path = $('.arc-p', el), pct = $('.pct', el), L = path.getTotalLength(), ride = { t: 0 };
+      var place = function () {
+        var p = path.getPointAtLength(L * ride.t * 0.5);
+        gsap.set(pct, { x: p.x, y: p.y, xPercent: -50, yPercent: -100 });
+      };
+      place();
+      var far = $('.cyc', el).clientWidth + 60;
+      $$('.cb-bar', el).forEach(function (b, i) {
+        tl.fromTo(b, { x: far, rotation: 0 }, { x: 0, duration: 0.45, ease: 'power3.out' }, 0.2 + i * 0.13)
+          .fromTo(b, { rotation: 0 }, { rotation: -5, transformOrigin: '0% 100%', duration: 0.09, yoyo: true, repeat: 1, ease: 'power1.out' }, 0.6 + i * 0.13);
+      });
+      tl.from('.cb-l, .cyc-cap, .cyc-key', { opacity: 0, duration: 0.2, stagger: 0.05 }, 0.25)
+        .fromTo('.cb-n', { scale: 0 }, { scale: 1, duration: 0.35, ease: tok.pop, stagger: 1.0 }, 0.5)
+        .fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, 1.9)
+        .from(pct, { opacity: 0, scale: 0.4, duration: 0.3, ease: tok.pop }, 1.9)
+        .to(ride, { t: 1, duration: 1.1, ease: 'power2.inOut', onUpdate: place }, 1.9)
+        .to(pct, { scale: 1.15, duration: 0.14, yoyo: true, repeat: 1 }, 3.0)
+        .call(function () { W.snd.sfx('land'); }, null, 3.0)
+        .call(function () { W.snd.sfx('pop'); }, null, 1.95)
+        .from('#arrowhead path', { opacity: 0, duration: 0.2 }, 2.9);
+      W.copyIn(tl, el, 0.15);
+      return { after: place };
+    }
+  });
+
+  /* =====================================================================
+     16b — Habits: four stat tiles drop in like trading cards and count up.
+     Data: Linear, Jul 14 - Dec 3 (php-vs-movil, 8-dic). Hardcoded on purpose.
+     ===================================================================== */
+  var HB = [
+    { v: '1 in 11', l: 'tickets sent back by QA', t: 't0' },
+    { v: 86, s: '%', l: 'of tickets estimated', t: 't1' },
+    { v: 94, s: '%', l: 'of the work planned inside a cycle', t: 't2' },
+    { v: 3.7, s: '×', l: 'more detail per ticket', t: 't3', dec: 1 }
+  ];
+  cards.push({
+    key: 'habits', dur: 8, tone: { coleccionable: 'cream', editorial: 'paper' },
+    build: function (el) {
+      var tiles = HB.map(function (h) {
+        return '<div class="hb-t ' + h.t + '"><div class="hb-in"><span class="hb-n num x3d" data-lock>' +
+          (typeof h.v === 'number' ? h.v.toFixed(h.dec || 0) + h.s : h.v) + '</span><span class="hb-l">' + h.l + '</span></div></div>';
+      }).join('');
+      el.innerHTML = frame('<div class="hb">' + tiles + '</div>',
+        copy('Built to pass the first time.', 'Estimated, planned, written down. Then shipped.',
+          'Linear, ' + LINEAR_START + ' – ' + UNTIL_SHORT + ', ' + YEAR + '. Same rules for every team: completed tickets; QA counts tickets marked Test Pass or Test Fail.'));
+    },
+    layout: function (el) { lockAll(el); },
+    anim: function (el, tl) {
+      var t = $$('.hb-t', el);
+      tl.from(t, { yPercent: -260, rotation: function (i) { return [-30, 22, -18, 34][i]; }, opacity: 0, duration: 0.9, ease: 'bounce.out', stagger: 0.22 }, 0.15);
+      t.forEach(function (x, i) { W.snd.cue(tl, 'chipFall', 0.55 + i * 0.22, { i: i }); });
+      HB.forEach(function (h, i) {
+        if (typeof h.v !== 'number') return;
+        var dec = h.dec || 0;
+        W.count(tl, $$('.hb-n', el)[i], h.v, 1.1, 0.6 + i * 0.22, { fmt: function (v) { return v.toFixed(dec) + h.s; } });
+      });
+      tl.fromTo('.hb-l', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.15 }, 1.4)
+        .to(t, { y: -8, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out', stagger: 0.08 }, 2.6);
+      W.snd.cue(tl, 'riffle', 2.6);
+      W.copyIn(tl, el, 0.3);
+    }
+  });
+
+  /* =====================================================================
+     16c — Nothing left: 243/243 counts up, six cycle stamps slam one by one.
+     Data: Linear history, cycles 5-10, AND+IOS, state at cycle close (php-vs-movil, 8-dic).
+     ===================================================================== */
+  cards.push({
+    key: 'nothingleft', dur: 8, tone: { coleccionable: 'tomato', editorial: 'paper' },
+    build: function (el) {
+      var st = [5, 6, 7, 8, 9, 10].map(function (n) { return '<span class="nl-s">Cycle ' + n + '</span>'; }).join('');
+      el.innerHTML = frame('<div class="nl"><div class="nl-n"><span class="nl-a num x3d" data-lock>243</span><span class="nl-b num">/243</span></div>' +
+        '<div class="nl-st">' + st + '</div></div>',
+        copy('Nothing left in development.', 'Every ticket that depended only on us was out of development by the last day of the cycle. Six cycles in a row.',
+          'Linear, Android and iOS, Sep 8 – Dec 1. Out of development = in code review or later at cycle close; time in QA not counted. Canceled tickets excluded.'));
+    },
+    layout: function (el) { lockAll(el); },
+    anim: function (el, tl) {
+      var s = $$('.nl-s', el);
+      tl.fromTo('.nl-n', { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: tok.pop }, 0.2);
+      W.count(tl, $('.nl-a', el), 243, 1.6, 0.3, { ease: 'power1.in' });
+      tl.from('.nl-b', { opacity: 0, x: 20, duration: 0.4 }, 0.3);
+      var t = 2.0;
+      s.forEach(function (x, i) {
+        var last = i === s.length - 1;
+        tl.fromTo(x, { scale: last ? 3 : 2.2, rotation: i % 2 ? 16 : -16, opacity: 0 }, { scale: 1, rotation: (i % 3 - 1) * 4, opacity: 1, duration: 0.22, ease: 'power4.in' }, t);
+        W.snd.cue(tl, last ? 'stampSlam' : 'stampLite', t + 0.22, { i: i });
+        t += 0.32;
+      });
+      tl.fromTo('.nl', { x: 0 }, { x: 7, duration: 0.05, repeat: 5, yoyo: true, ease: 'none' }, t - 0.1).to('.nl', { x: 0, duration: 0.05 });
+      W.copyIn(tl, el, 0.4);
+    }
+  });
+
+  /* =====================================================================
      17–20 — Awards: one trading-card frame, one stamped seal, one micro-scene.
      ===================================================================== */
   var AW = D.premios;
@@ -4312,120 +4517,6 @@ window.WRAPPED_DATA = {
   });
 
   /* =====================================================================
-     15 — PHP: threads between Mobile and Backend tie into one knot.
-     ===================================================================== */
-  var PHP = D.php;
-  cards.push({
-    key: 'php', dur: 6, tone: { coleccionable: 'cream', editorial: 'paper' },
-    build: function (el) {
-      el.innerHTML = frame(
-        '<div class="knot"><svg class="threads" aria-hidden="true"></svg>' +
-        '<div class="node nm"><span class="nd-l">Mobile</span><b class="num" data-lock>' + PHP.tickets + '</b><small>tickets</small></div>' +
-        '<div class="node nb"><span class="nd-l">Backend</span></div>' +
-        '<div class="tie"><span class="tie-h">' + W.svg.heart + '</span><b class="num">' + PHP.enlaces + '</b><small>links</small></div></div>',
-        copy(PHP.tickets + ' mobile tickets, ' + PHP.enlaces + ' links to the backend.', 'We ship better when we ship together.', 'Mobile tickets linked to PHP tickets, since ' + LINEAR_MONTH + '. Thank you, backend team.')
-      );
-    },
-    layout: function (el) {
-      var box = $('.knot', el), w = box.clientWidth, h = box.clientHeight, vert = h > w * 1.05;
-      var r = Math.min(vert ? w * 0.2 : h * 0.24, vert ? h * 0.14 : w * 0.13);
-      var A = vert ? { x: w / 2, y: r + 4 } : { x: r + 4, y: h / 2 }, B = vert ? { x: w / 2, y: h - r - 4 } : { x: w - r - 4, y: h / 2 };
-      var K = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
-      var al = vert ? { x: 0, y: 1 } : { x: 1, y: 0 }, pp = vert ? { x: 1, y: 0 } : { x: 0, y: 1 };
-      var dist = vert ? (B.y - A.y) : (B.x - A.x);
-      var n = PHP.enlaces, R = W.rng(274), paths = '';
-      var P = function (p, a, b) { return (p.x + al.x * a + pp.x * b).toFixed(1) + ' ' + (p.y + al.y * a + pp.y * b).toFixed(1); };
-      for (var i = 0; i < n; i++) {
-        var u = (i / (n - 1)) - 0.5, u2 = -u + (R() - 0.5) * 0.25, wob = (R() - 0.5);
-        var spread = Math.max(r * 2.6, Math.min(w, h) * 0.8);
-        paths += '<path pathLength="1" class="th t' + (i % 3) + '" d="M' + P(A, r * 0.6, u * r * 1.5) +
-          ' C' + P(A, dist * 0.22, u * spread) + ' ' + P(K, -dist * 0.16, wob * r * 0.5) + ' ' + P(K, 0, u * r * 0.08) +
-          ' S' + P(B, -dist * 0.22, u2 * spread) + ' ' + P(B, -r * 0.6, u2 * r * 1.5) + '"/>';
-      }
-      var svg = $('.threads', el);
-      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-      svg.innerHTML = paths;
-      var place = function (sel, p, size) { var e = $(sel, el); e.style.left = (p.x - size) + 'px'; e.style.top = (p.y - size) + 'px'; e.style.width = e.style.height = size * 2 + 'px'; };
-      place('.nm', A, r); place('.nb', B, r); place('.tie', K, r * 0.62);
-      box.style.setProperty('--r', r + 'px');
-      lockAll(el);
-    },
-    anim: function (el, tl) {
-      var th = $$('.th', el);
-      tl.from('.nm', { scale: 0, rotation: -20, duration: 0.6, ease: tok.pop }, 0.2)
-        .from('.nb', { scale: 0, rotation: 20, duration: 0.6, ease: tok.pop }, 0.35)
-        .fromTo(th, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: { amount: 1.4 } }, 0.6)
-        .call(function () { W.snd.sfx('pop', { gain: 1 }); }, null, 2.65)
-        .from('.tie', { scale: 0, duration: 0.7, ease: 'elastic.out(1,0.45)' }, 2.6)
-        .from('.tie b, .tie small', { opacity: 0, y: 8, duration: 0.3 }, 2.9);
-      W.count(tl, $('.nm b', el), PHP.tickets, 2.0, 0.6);
-      W.copyIn(tl, el, 0.2);
-      if (!W.reduced) gsap.to('.tie-h', { scale: 1.12, duration: 0.5, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 3.4 });
-    }
-  });
-
-  /* =====================================================================
-     16 — Cycles: 11 bars, an arc from the first to the latest finished one.
-     ===================================================================== */
-  var CY = D.ciclos;
-  cards.push({
-    key: 'cycles', dur: 8, tone: { coleccionable: 'sky', editorial: 'paper' },
-    build: function (el) {
-      var max = Math.max.apply(null, CY.lista.map(function (c) { return c.entregas; }));
-      var first = CY.lista[0], last = CY.lista.filter(function (c) { return c.ciclo === CY.ultimo_terminado; })[0];
-      var bars = CY.lista.map(function (c) {
-        var mark = c === first || c === last;
-        return '<div class="cb' + (c.en_curso ? ' run' : '') + (mark ? ' mark' : '') + (c === first ? ' first' : '') + (c === last ? ' lastf' : '') + '" style="--h:' + (c.entregas / max).toFixed(4) + '">' +
-          '<i class="cb-bar" data-steps="' + Math.max(1, Math.ceil(c.entregas / 5)) + '">' + (mark ? '<b class="cb-n num">' + c.entregas + '</b>' : '') + '</i>' +
-          '<span class="cb-l' + ([1, 5, 10].indexOf(c.ciclo) < 0 && !c.en_curso ? ' quiet' : '') + '">' + c.ciclo + (c.en_curso ? '<small>in progress</small>' : '') + '</span></div>';
-      }).join('');
-      el.innerHTML = frame(
-        '<div class="cyc"><svg class="arc" aria-hidden="true"><defs><marker id="arrowhead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><path class="arc-p" pathLength="1"/></svg>' +
-        '<span class="cyc-key"><i></i>= 5 tickets</span><div class="cplot" style="--P:calc(' + (5 / max).toFixed(4) + ' * (66cqh - max(10cqh, 36px)))">' + bars + '</div><span class="cyc-cap">cycle</span><div class="pct num">' + W.pct(CY.crecimiento_pct) + '</div></div>',
-        copy('From ' + CY.primero + ' to ' + CY.ultimo + ' per cycle.', 'Shipped tickets grew ' + Number(CY.crecimiento_pct).toFixed(1) + '% from our first cycle to our latest finished one.',
-          'Linear deliveries by cycle, cycle ' + first.ciclo + ' (from ' + LINEAR_START + ') to cycle ' + CY.ultimo_terminado + '. Cycle ' + CY.en_curso + ' is still running.')
-      );
-    },
-    layout: function (el) {
-      var box = $('.cyc', el), br = box.getBoundingClientRect();
-      var a = $('.cb.first .cb-n', el).getBoundingClientRect(), b = $('.cb.lastf .cb-n', el).getBoundingClientRect();
-      var top = Math.min.apply(null, $$('.cb-bar', el).map(function (x) { return x.getBoundingClientRect().top; }));
-      var x1 = a.left + a.width / 2 - br.left, y1 = a.top - br.top - 6, x2 = b.left + b.width / 2 - br.left, y2 = b.top - br.top - 8;
-      var pctH = $('.pct', el).getBoundingClientRect().height;
-      var apex = Math.max(pctH * 1.2, top - br.top - pctH * 1.6);
-      var cy = 2 * apex - (y1 + y2) / 2;                       // control so the curve's midpoint sits at apex
-      var svg = $('.arc', el);
-      svg.setAttribute('viewBox', '0 0 ' + br.width + ' ' + br.height);
-      $('.arc-p', el).setAttribute('d', 'M' + x1 + ' ' + y1 + ' Q' + ((x1 + x2) / 2) + ' ' + cy + ' ' + x2 + ' ' + y2);
-      $('.arc-p', el).setAttribute('marker-end', 'url(#arrowhead)');
-    },
-    anim: function (el, tl) {
-      var path = $('.arc-p', el), pct = $('.pct', el), L = path.getTotalLength(), ride = { t: 0 };
-      var place = function () {
-        var p = path.getPointAtLength(L * ride.t * 0.5);
-        gsap.set(pct, { x: p.x, y: p.y, xPercent: -50, yPercent: -100 });
-      };
-      place();
-      var far = $('.cyc', el).clientWidth + 60;
-      $$('.cb-bar', el).forEach(function (b, i) {
-        tl.fromTo(b, { x: far, rotation: 0 }, { x: 0, duration: 0.45, ease: 'power3.out' }, 0.2 + i * 0.13)
-          .fromTo(b, { rotation: 0 }, { rotation: -5, transformOrigin: '0% 100%', duration: 0.09, yoyo: true, repeat: 1, ease: 'power1.out' }, 0.6 + i * 0.13);
-      });
-      tl.from('.cb-l, .cyc-cap, .cyc-key', { opacity: 0, duration: 0.2, stagger: 0.05 }, 0.25)
-        .fromTo('.cb-n', { scale: 0 }, { scale: 1, duration: 0.35, ease: tok.pop, stagger: 1.0 }, 0.5)
-        .fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, 1.9)
-        .from(pct, { opacity: 0, scale: 0.4, duration: 0.3, ease: tok.pop }, 1.9)
-        .to(ride, { t: 1, duration: 1.1, ease: 'power2.inOut', onUpdate: place }, 1.9)
-        .to(pct, { scale: 1.15, duration: 0.14, yoyo: true, repeat: 1 }, 3.0)
-        .call(function () { W.snd.sfx('land'); }, null, 3.0)
-        .call(function () { W.snd.sfx('pop'); }, null, 1.95)
-        .from('#arrowhead path', { opacity: 0, duration: 0.2 }, 2.9);
-      W.copyIn(tl, el, 0.15);
-      return { after: place };
-    }
-  });
-
-  /* =====================================================================
      17 — Summary: a collectible card arrives face down, flips, stays.
      ===================================================================== */
   var RV = D.reviews, IOS = D.versiones_ios;
@@ -4564,6 +4655,12 @@ window.WRAPPED_DATA = {
     }
   });
 
+  // Story order (8-dic): rhythm of the code, then the product, then how we work (quality last), then the people.
+  var ORDER = ['cover','first','prs','guess','hour','chars','month','streak','words','born','reach','time','models','ratings','tickets','cycles','php','stable','habits','nothingleft','aw-abraham','aw-carlos','aw-julio','aw-javier','summary','thanks'];
+  cards.sort(function (a, b) {
+    var i = ORDER.indexOf(a.key), j = ORDER.indexOf(b.key);
+    return (i < 0 ? 999 : i) - (j < 0 ? 999 : j);
+  });
   W.cards = cards;
 })();
 
